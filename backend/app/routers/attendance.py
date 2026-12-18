@@ -317,7 +317,8 @@ async def attendance_by_face(
         device_id=device_id,
     )
     if image_bytes:
-        esp_live_cache.set_frame(image_bytes, device_id=device_id)
+        if "esp" in device_id.lower():
+            esp_live_cache.set_frame(image_bytes, device_id=device_id)
         last_face_photo_cache.record(
             image_bytes=image_bytes,
             device_id=device_id,

@@ -32,8 +32,11 @@ cd uas2/backend
 uv sync
 uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-- Swagger UI: `http://127.0.0.1:8000/docs`
-- Endpoint Evaluasi ML & Confusion Matrix: `GET http://127.0.0.1:8000/api/v1/ml/evaluation`
+- Lokal (Chrome laptop ini): `http://127.0.0.1:8000`
+- LAN / Wi-Fi Aktif (SSID `.`): `http://10.201.77.31:8000`
+- `API_BASE_URL` untuk ESP32: `http://10.201.77.31:8000/api/v1`
+- Swagger UI: `http://10.201.77.31:8000/docs`
+- Endpoint Evaluasi ML & Confusion Matrix: `GET http://10.201.77.31:8000/api/v1/ml/evaluation`
 
 ### 2. Aplikasi Flutter (Web Chrome / Android)
 ```powershell

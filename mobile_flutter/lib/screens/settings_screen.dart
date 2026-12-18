@@ -138,6 +138,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                         ),
                         ActionChip(
+                          label: const Text('Wi-Fi Aktif (10.201.77.31)'),
+                          onPressed: () => setState(
+                            () => _urlController.text =
+                                'http://10.201.77.31:8000',
+                          ),
+                        ),
+                        ActionChip(
                           label: const Text('Hotspot Laptop (192.168.137.1)'),
                           onPressed: () => setState(
                             () => _urlController.text =

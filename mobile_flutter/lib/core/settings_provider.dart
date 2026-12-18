@@ -7,7 +7,7 @@ class SettingsProvider extends ChangeNotifier {
   static const String _keyAutoRefresh = 'dashboard_auto_refresh';
 
   static String get defaultBaseUrl =>
-      kIsWeb ? 'http://127.0.0.1:8000' : 'http://192.168.137.1:8000';
+      kIsWeb ? 'http://127.0.0.1:8000' : 'http://10.201.77.31:8000';
 
   String _baseUrl = defaultBaseUrl;
   String _apiKey = '';
