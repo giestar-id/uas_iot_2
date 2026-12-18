@@ -2,10 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
-import '../core/camera_capture.dart';
+import '../core/inline_camera_view.dart';
 import '../core/settings_provider.dart';
 import '../models/attendance.dart';
 import '../models/ml_status.dart';
@@ -273,13 +274,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
     }
   }
 
-  Future<void> _captureWithLaptopCamera() async {
-    if (_submittingFace) return;
+  void _selectLaptopMode() {
     setState(() => _cameraSource = 'LAPTOP');
+  }
 
-    final photo = await capturePhotoFromCamera(context, maxWidth: 640);
-    if (!mounted || photo == null) return;
-
+  Future<void> _submitLaptopPhoto(XFile photo) async {
+    if (_submittingFace) return;
     setState(() => _submittingFace = true);
     try {
       final res = await _api().submitFaceAttendance(
@@ -778,62 +778,45 @@ class _DashboardScreenState extends State<DashboardScreen> {
               Expanded(
                 child: !isEspMode
                     ? FilledButton.icon(
-                        onPressed:
-                            _submittingFace ? null : _captureWithLaptopCamera,
-                        icon: _submittingFace
-                            ? const SizedBox(
-                                width: 15,
-                                height: 15,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: Colors.white,
-                                ),
-                              )
-                            : const Icon(Icons.camera_alt_rounded, size: 18),
-                        label: Text(
-                          _submittingFace ? 'Memproses...' : 'Kamera Laptop',
+                        onPressed: _submittingFace ? null : _selectLaptopMode,
+                        icon: const Icon(Icons.camera_alt_rounded, size: 18),
+                        label: const Text(
+                          'Kamera Laptop',
                           overflow: TextOverflow.ellipsis,
                         ),
                       )
                     : OutlinedButton.icon(
-                        onPressed:
-                            _submittingFace ? null : _captureWithLaptopCamera,
-                        icon: _submittingFace
-                            ? const SizedBox(
-                                width: 15,
-                                height: 15,
-                                child: CircularProgressIndicator(
-                                  strokeWidth: 2,
-                                  color: AppColors.primary,
-                                ),
-                              )
-                            : const Icon(Icons.camera_alt_rounded, size: 18),
-                        label: Text(
-                          _submittingFace ? 'Memproses...' : 'Kamera Laptop',
+                        onPressed: _submittingFace ? null : _selectLaptopMode,
+                        icon: const Icon(Icons.camera_alt_rounded, size: 18),
+                        label: const Text(
+                          'Kamera Laptop',
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
               ),
             ],
           ),
-          const SizedBox(height: 8),
-          Text(
-            isEspMode
-                ? (espOnline
-                    ? 'ESP32-S3-CAM terhubung. Foto dari ESP otomatis divalidasi dan tampil di sini.'
-                    : 'Kamera ESP32-S3-CAM belum terdeteksi. Pastikan ESP menyala di Wi-Fi yang sama, atau klik Kamera Laptop untuk absen langsung.')
-                : 'Klik tombol Kamera Laptop untuk membuka webcam dan mengirim foto absensi wajah langsung ke model SVM.',
-            style: TextStyle(
-              fontSize: 11.5,
-              color: (isEspMode && !espOnline)
-                  ? AppColors.dangerFg
-                  : AppColors.muted,
-              fontWeight: (isEspMode && !espOnline)
-                  ? FontWeight.w600
-                  : FontWeight.w400,
-              height: 1.35,
+          if (!isEspMode) ...[
+            const SizedBox(height: 12),
+            InlineCameraView(
+              onCaptured: _submitLaptopPhoto,
+              busy: _submittingFace,
+              maxWidth: 640,
             ),
-          ),
+          ] else ...[
+            const SizedBox(height: 8),
+            Text(
+              espOnline
+                  ? 'ESP32-S3-CAM terhubung. Foto dari ESP otomatis divalidasi dan tampil di sini.'
+                  : 'Kamera ESP32-S3-CAM belum terdeteksi. Pastikan ESP menyala di Wi-Fi yang sama, atau klik Kamera Laptop untuk absen langsung.',
+              style: TextStyle(
+                fontSize: 11.5,
+                color: !espOnline ? AppColors.dangerFg : AppColors.muted,
+                fontWeight: !espOnline ? FontWeight.w600 : FontWeight.w400,
+                height: 1.35,
+              ),
+            ),
+          ],
         ],
       ),
     );
