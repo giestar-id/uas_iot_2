@@ -1,0 +1,39 @@
+{
+  "synced_at": "2026-12-18T11:07:20+07:00",
+  "source_database": "backend/data/attendance.db",
+  "model_artifact": "backend/data/models/svm_model.joblib",
+  "label_mode": "DIRECT_STUDENT_ID",
+  "total_samples": 228,
+  "num_classes": 14,
+  "num_attributes": 512,
+  "student_ids": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "train_samples": 181,
+  "test_samples": 47,
+  "test_accuracy_percent": 97.87,
+  "checksums": {
+    "X_float32_sha256": "6c5dd9b03683cd51e57d4f9b948fc697dbb69524021919f7da24d8d9ab380041",
+    "y_student_id_int64_sha256": "6ed917c749b3bd6f51b33f6f8b2e076c91e5229f59f2e5724c4324b6378bd84a"
+  },
+  "files": [
+    "dataset_vektor_wajah.csv",
+    "dataset_vektor_wajah.xlsx",
+    "embeddings_dataset.npz",
+    "dataset_manifest.json",
+    "images/"
+  ]
+}

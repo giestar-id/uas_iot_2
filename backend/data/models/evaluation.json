@@ -1,0 +1,2687 @@
+{
+  "trained_at": "2026-12-18T11:07:20+07:00",
+  "model_version": "facenet-vggface2",
+  "student_ids": [
+    4,
+    5,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "class_names": [
+    "Nafis Briantama",
+    "Arya",
+    "AJI",
+    "iman",
+    "Azril",
+    "DAVI",
+    "Ariel Sharon",
+    "Colin Powell",
+    "Donald Rumsfeld",
+    "George W Bush",
+    "Gerhard Schroeder",
+    "Hugo Chavez",
+    "Junichiro Koizumi",
+    "Tony Blair"
+  ],
+  "algorithm": {
+    "supervised": "Linear Support Vector Machine (SVC, kernel='linear', C=1.0)",
+    "unsupervised": "K-Means Clustering (k=14) + PCA 2D",
+    "feature_extractor": "MTCNN (160x160) + FaceNet InceptionResnetV1 (vggface2, 512-d)",
+    "label_mode": "DIRECT_STUDENT_ID",
+    "label_explanation": "Label target SVM langsung memakai student_id asli dari SQLite ([4, 5, 7, 8]...) tanpa LabelEncoder.",
+    "c_param": 1.0,
+    "num_hyperplanes": 91,
+    "support_vectors_count": 146,
+    "train_ms": 15.88,
+    "predict_ms": 0.8
+  },
+  "dataset": {
+    "name": "Smart School Attendance Face Embeddings (SQLite + Synced Folder uas2/dataset/)",
+    "storage_db": "uas2/backend/data/attendance.db",
+    "synced_folder": "uas2/dataset/",
+    "total_samples": 228,
+    "num_classes": 14,
+    "source_breakdown": {
+      "FLUTTER": 28,
+      "LFW_DATASET": 200
+    }
+  },
+  "attributes": {
+    "count": 512,
+    "dtype": "float32",
+    "normalization": "L2-Normalized (||v||2 = 1.0)",
+    "target_column": "student_id",
+    "sample_names": [
+      "f_001",
+      "f_002",
+      "f_003",
+      "...",
+      "f_511",
+      "f_512"
+    ],
+    "value_min": -0.1791,
+    "value_max": 0.1947,
+    "value_mean": -0.0021,
+    "value_std": 0.0441
+  },
+  "cleansing": {
+    "total_active_students_in_db": 15,
+    "eligible_students_count": 14,
+    "students_dropped_count": 1,
+    "students_dropped": [
+      {
+        "student_id": 6,
+        "name": "enggal",
+        "sample_count": 0,
+        "reason": "Sampel wajah kurang dari 2"
+      }
+    ],
+    "raw_samples_checked": 228,
+    "rejected_invalid_samples": 0,
+    "clean_samples": 228,
+    "pass_rate_percent": 100.0,
+    "steps": [
+      "Validasi payload gambar JPEG/PNG & koreksi orientasi EXIF",
+      "Deteksi & crop wajah utama 160x160 px dengan MTCNN (select_largest=True)",
+      "Ekstraksi 512 atribut numerik (f_001 s/d f_512) dengan FaceNet InceptionResnetV1",
+      "Cleansing vektor korup/NaN/norm-nol & penyaringan siswa aktif minimal 2 sampel",
+      "Normalisasi L2 (||v||2 = 1.0) untuk stabilitas Linear SVM & jarak centroid"
+    ]
+  },
+  "split": {
+    "strategy": "Stratified Train/Test Split (Single Production Model)",
+    "random_state": 42,
+    "train_samples": 181,
+    "test_samples": 47,
+    "train_ratio_percent": 79.4,
+    "test_ratio_percent": 20.6,
+    "assignments": [
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TEST",
+      "TEST",
+      "TEST",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN",
+      "TRAIN"
+    ]
+  },
+  "clustering": {
+    "method": "K-Means (k=14) + Proyeksi PCA 2D",
+    "n_clusters": 14,
+    "silhouette_score": 0.3565,
+    "adjusted_rand_index": 0.9158,
+    "avg_intra_class_distance": 0.4552,
+    "avg_inter_centroid_distance": 1.2723,
+    "pca_explained_variance": [
+      16.38,
+      14.84
+    ],
+    "pca_points": [
+      {
+        "x": 0.4,
+        "y": 0.2745,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TEST",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3928,
+        "y": 0.2831,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3709,
+        "y": 0.2915,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3583,
+        "y": 0.2214,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TEST",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.2982,
+        "y": 0.2732,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.2719,
+        "y": 0.299,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3736,
+        "y": 0.2424,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3128,
+        "y": 0.2547,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3544,
+        "y": 0.2834,
+        "student_id": 4,
+        "name": "Nafis Briantama",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.2941,
+        "y": 0.1409,
+        "student_id": 5,
+        "name": "Arya",
+        "split": "TEST",
+        "cluster_id": 0
+      },
+      {
+        "x": 0.3352,
+        "y": 0.1593,
+        "student_id": 5,
+        "name": "Arya",
+        "split": "TRAIN",
+        "cluster_id": 0
+      },
+      {
+        "x": 0.4218,
+        "y": 0.0406,
+        "student_id": 7,
+        "name": "AJI",
+        "split": "TRAIN",
+        "cluster_id": 0
+      },
+      {
+        "x": 0.425,
+        "y": 0.0263,
+        "student_id": 7,
+        "name": "AJI",
+        "split": "TRAIN",
+        "cluster_id": 0
+      },
+      {
+        "x": 0.5028,
+        "y": -0.0554,
+        "student_id": 7,
+        "name": "AJI",
+        "split": "TEST",
+        "cluster_id": 0
+      },
+      {
+        "x": 0.3455,
+        "y": 0.38,
+        "student_id": 8,
+        "name": "iman",
+        "split": "TEST",
+        "cluster_id": 12
+      },
+      {
+        "x": 0.2684,
+        "y": 0.3484,
+        "student_id": 8,
+        "name": "iman",
+        "split": "TRAIN",
+        "cluster_id": 12
+      },
+      {
+        "x": 0.1906,
+        "y": 0.3817,
+        "student_id": 8,
+        "name": "iman",
+        "split": "TRAIN",
+        "cluster_id": 12
+      },
+      {
+        "x": 0.3849,
+        "y": 0.4658,
+        "student_id": 8,
+        "name": "iman",
+        "split": "TRAIN",
+        "cluster_id": 13
+      },
+      {
+        "x": 0.3849,
+        "y": 0.4658,
+        "student_id": 9,
+        "name": "Azril",
+        "split": "TRAIN",
+        "cluster_id": 13
+      },
+      {
+        "x": 0.406,
+        "y": 0.3974,
+        "student_id": 9,
+        "name": "Azril",
+        "split": "TEST",
+        "cluster_id": 13
+      },
+      {
+        "x": 0.4506,
+        "y": 0.3729,
+        "student_id": 9,
+        "name": "Azril",
+        "split": "TRAIN",
+        "cluster_id": 13
+      },
+      {
+        "x": 0.3736,
+        "y": 0.3556,
+        "student_id": 9,
+        "name": "Azril",
+        "split": "TRAIN",
+        "cluster_id": 13
+      },
+      {
+        "x": 0.4291,
+        "y": 0.3079,
+        "student_id": 9,
+        "name": "Azril",
+        "split": "TRAIN",
+        "cluster_id": 13
+      },
+      {
+        "x": 0.3575,
+        "y": 0.3883,
+        "student_id": 10,
+        "name": "DAVI",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3618,
+        "y": 0.2377,
+        "student_id": 10,
+        "name": "DAVI",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3172,
+        "y": 0.3826,
+        "student_id": 10,
+        "name": "DAVI",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3363,
+        "y": 0.254,
+        "student_id": 10,
+        "name": "DAVI",
+        "split": "TEST",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.3962,
+        "y": 0.2948,
+        "student_id": 10,
+        "name": "DAVI",
+        "split": "TRAIN",
+        "cluster_id": 9
+      },
+      {
+        "x": 0.5386,
+        "y": -0.2708,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3777,
+        "y": -0.3035,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TEST",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3624,
+        "y": -0.4577,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3175,
+        "y": -0.4168,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3051,
+        "y": -0.367,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3702,
+        "y": -0.3758,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.4927,
+        "y": -0.3612,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TEST",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.4431,
+        "y": -0.3495,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3557,
+        "y": -0.4188,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3164,
+        "y": -0.4231,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3454,
+        "y": -0.3262,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3372,
+        "y": -0.3242,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TEST",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.2758,
+        "y": -0.3387,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.4404,
+        "y": -0.387,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3437,
+        "y": -0.3542,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3037,
+        "y": -0.3965,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.4218,
+        "y": -0.2883,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.2888,
+        "y": -0.2954,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3748,
+        "y": -0.3327,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.4409,
+        "y": -0.3732,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TEST",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3975,
+        "y": -0.4444,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TEST",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.343,
+        "y": -0.338,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.4376,
+        "y": -0.4179,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.2922,
+        "y": -0.4,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.3308,
+        "y": -0.367,
+        "student_id": 11,
+        "name": "Ariel Sharon",
+        "split": "TRAIN",
+        "cluster_id": 2
+      },
+      {
+        "x": 0.1747,
+        "y": 0.7044,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.148,
+        "y": 0.6125,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.4132,
+        "y": 0.5744,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1255,
+        "y": 0.6949,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": -0.0046,
+        "y": 0.6217,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TEST",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1748,
+        "y": 0.5855,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1704,
+        "y": 0.587,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.3461,
+        "y": 0.5647,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1979,
+        "y": 0.5648,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1403,
+        "y": 0.4276,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1341,
+        "y": 0.6906,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1467,
+        "y": 0.6584,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.2267,
+        "y": 0.6788,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TEST",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.2341,
+        "y": 0.6605,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TEST",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.2511,
+        "y": 0.6356,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.2018,
+        "y": 0.6514,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.201,
+        "y": 0.6516,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1076,
+        "y": 0.6394,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1394,
+        "y": 0.6624,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1065,
+        "y": 0.5557,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.117,
+        "y": 0.7033,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.0948,
+        "y": 0.5464,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.1417,
+        "y": 0.6945,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TEST",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.2752,
+        "y": 0.6301,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TEST",
+        "cluster_id": 5
+      },
+      {
+        "x": 0.2582,
+        "y": 0.5652,
+        "student_id": 12,
+        "name": "Colin Powell",
+        "split": "TRAIN",
+        "cluster_id": 5
+      },
+      {
+        "x": -0.4247,
+        "y": 0.1369,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3849,
+        "y": 0.0489,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3502,
+        "y": 0.0996,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TEST",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3939,
+        "y": 0.1285,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3918,
+        "y": 0.0674,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.4114,
+        "y": 0.0451,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3333,
+        "y": 0.1474,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TEST",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.2844,
+        "y": 0.0784,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3989,
+        "y": 0.108,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TEST",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3139,
+        "y": -0.0213,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.373,
+        "y": 0.0675,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.5378,
+        "y": 0.0993,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.4985,
+        "y": 0.1895,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.4159,
+        "y": 0.1188,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TEST",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.2657,
+        "y": 0.0211,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.2304,
+        "y": 0.1997,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.4601,
+        "y": 0.0979,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.4336,
+        "y": -0.0272,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.445,
+        "y": -0.0065,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3356,
+        "y": 0.0455,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TEST",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.2575,
+        "y": 0.0307,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.3523,
+        "y": 0.1458,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.5004,
+        "y": 0.2189,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.148,
+        "y": -0.0605,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.4232,
+        "y": 0.012,
+        "student_id": 13,
+        "name": "Donald Rumsfeld",
+        "split": "TRAIN",
+        "cluster_id": 6
+      },
+      {
+        "x": -0.5645,
+        "y": -0.1416,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TEST",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.3971,
+        "y": -0.1803,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4539,
+        "y": -0.2242,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4651,
+        "y": -0.2483,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TEST",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4683,
+        "y": -0.1019,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TEST",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.3441,
+        "y": -0.2473,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.429,
+        "y": -0.1867,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4391,
+        "y": -0.2922,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4768,
+        "y": -0.2492,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4143,
+        "y": -0.2343,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TEST",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.3763,
+        "y": -0.2541,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.287,
+        "y": -0.1101,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4665,
+        "y": -0.2352,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.5344,
+        "y": -0.2092,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.3721,
+        "y": -0.2863,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.3354,
+        "y": -0.2033,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TEST",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4058,
+        "y": -0.2086,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.5605,
+        "y": -0.2119,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4339,
+        "y": -0.272,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.3688,
+        "y": -0.1363,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4492,
+        "y": -0.247,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4796,
+        "y": -0.2816,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.3277,
+        "y": -0.2843,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4027,
+        "y": -0.0862,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.4388,
+        "y": -0.1458,
+        "student_id": 14,
+        "name": "George W Bush",
+        "split": "TRAIN",
+        "cluster_id": 1
+      },
+      {
+        "x": -0.5273,
+        "y": -0.2788,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.4795,
+        "y": -0.1477,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.4315,
+        "y": -0.2855,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.4059,
+        "y": -0.2598,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.3918,
+        "y": -0.1941,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.2774,
+        "y": -0.0885,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.2956,
+        "y": -0.236,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.5277,
+        "y": -0.1566,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.4235,
+        "y": -0.1383,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.4388,
+        "y": -0.1726,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.5632,
+        "y": -0.0874,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.3893,
+        "y": -0.2753,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TEST",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.4113,
+        "y": -0.3199,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.4266,
+        "y": -0.2529,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.5273,
+        "y": -0.2342,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TEST",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.5274,
+        "y": -0.2741,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TEST",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.5706,
+        "y": -0.1948,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.3897,
+        "y": -0.1761,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.4655,
+        "y": -0.2074,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.4135,
+        "y": -0.1754,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.5515,
+        "y": -0.2281,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.5076,
+        "y": -0.2072,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 7
+      },
+      {
+        "x": -0.3166,
+        "y": -0.3181,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TEST",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.5335,
+        "y": -0.1915,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TRAIN",
+        "cluster_id": 10
+      },
+      {
+        "x": -0.4732,
+        "y": -0.1832,
+        "student_id": 15,
+        "name": "Gerhard Schroeder",
+        "split": "TEST",
+        "cluster_id": 10
+      },
+      {
+        "x": 0.15,
+        "y": -0.5348,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2543,
+        "y": -0.4775,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TEST",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2845,
+        "y": -0.4503,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.3491,
+        "y": -0.4928,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2484,
+        "y": -0.4822,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.3293,
+        "y": -0.3932,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2277,
+        "y": -0.5798,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.1442,
+        "y": -0.4606,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TEST",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.261,
+        "y": -0.588,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2047,
+        "y": -0.62,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2447,
+        "y": -0.5326,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.3551,
+        "y": -0.5177,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TEST",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2058,
+        "y": -0.5044,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2697,
+        "y": -0.5472,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.25,
+        "y": -0.5746,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.0952,
+        "y": -0.4844,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TEST",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2671,
+        "y": -0.5813,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.3447,
+        "y": -0.5044,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.3915,
+        "y": -0.4894,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.1324,
+        "y": -0.5081,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.1371,
+        "y": -0.5,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2811,
+        "y": -0.4948,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.0663,
+        "y": -0.4008,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2302,
+        "y": -0.4228,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TEST",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.2369,
+        "y": -0.3888,
+        "student_id": 16,
+        "name": "Hugo Chavez",
+        "split": "TRAIN",
+        "cluster_id": 3
+      },
+      {
+        "x": 0.4861,
+        "y": -0.0609,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3905,
+        "y": -0.0633,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3894,
+        "y": -0.0657,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.35,
+        "y": 0.0295,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4373,
+        "y": -0.0193,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3496,
+        "y": 0.0013,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4488,
+        "y": -0.0452,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TEST",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4088,
+        "y": -0.0721,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3294,
+        "y": 0.0509,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TEST",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.389,
+        "y": -0.0153,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.2663,
+        "y": 0.0939,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3621,
+        "y": -0.093,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.2591,
+        "y": -0.0322,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4655,
+        "y": 0.0498,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4336,
+        "y": -0.0767,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3625,
+        "y": 0.0719,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TEST",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3456,
+        "y": -0.119,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3912,
+        "y": -0.0678,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4283,
+        "y": -0.0666,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4544,
+        "y": 0.045,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4227,
+        "y": -0.0357,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3651,
+        "y": -0.1168,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TEST",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4617,
+        "y": -0.0921,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TEST",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.3772,
+        "y": -0.0358,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": 0.4672,
+        "y": -0.1643,
+        "student_id": 17,
+        "name": "Junichiro Koizumi",
+        "split": "TRAIN",
+        "cluster_id": 4
+      },
+      {
+        "x": -0.239,
+        "y": 0.2643,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.3555,
+        "y": 0.3372,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3796,
+        "y": 0.4337,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.3122,
+        "y": 0.2181,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.429,
+        "y": 0.4661,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3883,
+        "y": 0.2335,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3467,
+        "y": 0.1538,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TEST",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.2825,
+        "y": 0.339,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TEST",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.3911,
+        "y": 0.4031,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.4116,
+        "y": 0.3017,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.3044,
+        "y": 0.3537,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.318,
+        "y": 0.29,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.243,
+        "y": 0.3141,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.3735,
+        "y": 0.2505,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3991,
+        "y": 0.3031,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.2262,
+        "y": 0.2785,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.4169,
+        "y": 0.234,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TEST",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.2605,
+        "y": 0.3192,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TEST",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.2001,
+        "y": 0.3766,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TEST",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.3578,
+        "y": 0.3653,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3737,
+        "y": 0.2506,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3402,
+        "y": 0.3078,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3656,
+        "y": 0.2924,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      },
+      {
+        "x": -0.3822,
+        "y": 0.3376,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 8
+      },
+      {
+        "x": -0.2739,
+        "y": 0.3747,
+        "student_id": 18,
+        "name": "Tony Blair",
+        "split": "TRAIN",
+        "cluster_id": 11
+      }
+    ],
+    "pca_centroids": [
+      {
+        "x": 0.3551,
+        "y": 0.2896,
+        "student_id": 4,
+        "name": "Nafis Briantama"
+      },
+      {
+        "x": 0.3352,
+        "y": 0.1593,
+        "student_id": 5,
+        "name": "Arya"
+      },
+      {
+        "x": 0.4289,
+        "y": 0.0337,
+        "student_id": 7,
+        "name": "AJI"
+      },
+      {
+        "x": 0.3082,
+        "y": 0.4433,
+        "student_id": 8,
+        "name": "iman"
+      },
+      {
+        "x": 0.431,
+        "y": 0.3971,
+        "student_id": 9,
+        "name": "Azril"
+      },
+      {
+        "x": 0.3747,
+        "y": 0.3426,
+        "student_id": 10,
+        "name": "DAVI"
+      },
+      {
+        "x": 0.395,
+        "y": -0.4079,
+        "student_id": 11,
+        "name": "Ariel Sharon"
+      },
+      {
+        "x": 0.1981,
+        "y": 0.6836,
+        "student_id": 12,
+        "name": "Colin Powell"
+      },
+      {
+        "x": -0.4374,
+        "y": 0.0825,
+        "student_id": 13,
+        "name": "Donald Rumsfeld"
+      },
+      {
+        "x": -0.4869,
+        "y": -0.249,
+        "student_id": 14,
+        "name": "George W Bush"
+      },
+      {
+        "x": -0.5266,
+        "y": -0.2317,
+        "student_id": 15,
+        "name": "Gerhard Schroeder"
+      },
+      {
+        "x": 0.2692,
+        "y": -0.5748,
+        "student_id": 16,
+        "name": "Hugo Chavez"
+      },
+      {
+        "x": 0.4221,
+        "y": -0.0425,
+        "student_id": 17,
+        "name": "Junichiro Koizumi"
+      },
+      {
+        "x": -0.4184,
+        "y": 0.3779,
+        "student_id": 18,
+        "name": "Tony Blair"
+      }
+    ]
+  },
+  "metrics": {
+    "train_accuracy": 0.989,
+    "train_accuracy_percent": 98.9,
+    "test_accuracy": 0.9787,
+    "test_accuracy_percent": 97.87,
+    "macro_precision": 0.9048,
+    "macro_precision_percent": 90.48,
+    "macro_recall": 0.9286,
+    "macro_recall_percent": 92.86,
+    "macro_f1": 0.9143,
+    "macro_f1_percent": 91.43,
+    "weighted_f1": 0.9702,
+    "weighted_f1_percent": 97.02
+  },
+  "confusion_matrix": [
+    [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      5
+    ]
+  ],
+  "per_class": [
+    {
+      "student_id": 4,
+      "nis": "244110601039",
+      "name": "Nafis Briantama",
+      "class_name": "INF 5",
+      "train_count": 7,
+      "test_count": 2,
+      "total_count": 9,
+      "precision": 0.6667,
+      "recall": 1.0,
+      "f1_score": 0.8,
+      "support": 2
+    },
+    {
+      "student_id": 5,
+      "nis": "555",
+      "name": "Arya",
+      "class_name": "5 inf",
+      "train_count": 1,
+      "test_count": 1,
+      "total_count": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 1
+    },
+    {
+      "student_id": 7,
+      "nis": "44444",
+      "name": "AJI",
+      "class_name": "5 INF A",
+      "train_count": 2,
+      "test_count": 1,
+      "total_count": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1
+    },
+    {
+      "student_id": 8,
+      "nis": "12222222",
+      "name": "iman",
+      "class_name": "5INFA",
+      "train_count": 3,
+      "test_count": 1,
+      "total_count": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1
+    },
+    {
+      "student_id": 9,
+      "nis": "0823121211",
+      "name": "Azril",
+      "class_name": "5infa",
+      "train_count": 4,
+      "test_count": 1,
+      "total_count": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1
+    },
+    {
+      "student_id": 10,
+      "nis": "0823444444",
+      "name": "DAVI",
+      "class_name": "5INFA",
+      "train_count": 4,
+      "test_count": 1,
+      "total_count": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 1
+    },
+    {
+      "student_id": 11,
+      "nis": "LFW-001",
+      "name": "Ariel Sharon",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    },
+    {
+      "student_id": 12,
+      "nis": "LFW-002",
+      "name": "Colin Powell",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    },
+    {
+      "student_id": 13,
+      "nis": "LFW-003",
+      "name": "Donald Rumsfeld",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    },
+    {
+      "student_id": 14,
+      "nis": "LFW-004",
+      "name": "George W Bush",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    },
+    {
+      "student_id": 15,
+      "nis": "LFW-005",
+      "name": "Gerhard Schroeder",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    },
+    {
+      "student_id": 16,
+      "nis": "LFW-006",
+      "name": "Hugo Chavez",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    },
+    {
+      "student_id": 17,
+      "nis": "LFW-007",
+      "name": "Junichiro Koizumi",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    },
+    {
+      "student_id": 18,
+      "nis": "LFW-008",
+      "name": "Tony Blair",
+      "class_name": "LFW-DATASET",
+      "train_count": 20,
+      "test_count": 5,
+      "total_count": 25,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1_score": 1.0,
+      "support": 5
+    }
+  ]
+}

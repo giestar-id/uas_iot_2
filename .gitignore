@@ -1,0 +1,22 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+backend/.env
+
+# SQLite transient WAL/SHM lock files (attendance.db itself is kept for reproducible UAS dataset/model)
+*.db-shm
+*.db-wal
+
+# Flutter build & tooling artifacts
+mobile_flutter/.dart_tool/
+mobile_flutter/build/
+mobile_flutter/.flutter-plugins
+mobile_flutter/.flutter-plugins-dependencies
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,47 @@
+# Fly.io configuration for Smart School Attendance Backend
+# Ganti `app` jika nama app di akun Fly.io Anda berbeda.
+app = 'smart-school-attendance-api'
+primary_region = 'sin'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  HOST = '0.0.0.0'
+  PORT = '8000'
+  TIMEZONE = 'Asia/Jakarta'
+  DATABASE_PATH = '/data/attendance.db'
+  DATASET_DIR = '/data/dataset'
+  MODELS_DIR = '/data/models'
+  SAVE_FACE_IMAGES = 'true'
+  CONFIDENCE_THRESHOLD = '0.70'
+  MAX_EMBEDDING_DISTANCE = '0.78'
+  PRELOAD_ML_ON_STARTUP = 'true'
+
+# Persistent volume mounted at external /data (never masking /app source)
+[mounts]
+  source = 'attendance_data'
+  destination = '/data'
+  initial_size = '2gb'
+
+# Single-machine invariant for SQLite WAL durability
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+  processes = ['app']
+
+  [[http_service.checks]]
+    interval = '30s'
+    timeout = '10s'
+    grace_period = '45s'
+    method = 'GET'
+    path = '/api/v1/health'
+
+# PyTorch CPU + FaceNet InceptionResnetV1 membutuhkan minimal 2 GB RAM
+[[vm]]
+  memory = '2gb'
+  cpu_kind = 'shared'
+  cpus = 1
